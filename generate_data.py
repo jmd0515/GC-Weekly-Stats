@@ -217,6 +217,11 @@ current_week = sys_df['WeekDate'].max()
 sys_df = sys_df[sys_df['WeekDate'] == current_week].copy()
 print(f"System file current week: {current_week.strftime('%m/%d/%Y')} ({len(sys_df)} salons)")
 
+# Date the report by the week ending in the newest All Salons Excel file.
+# (The scraped employee CSV carries no date, so `latest` falls back to the
+# download time - i.e. the day the workflow ran, not the week ending.)
+week_label = current_week.strftime('%m/%d/%Y')
+
 # ── System benchmarks ─────────────────────────────────────────────────────────
 bench = {
     'avg_cust'          : safe(sys_df['Cust Count'].mean(), 0),
