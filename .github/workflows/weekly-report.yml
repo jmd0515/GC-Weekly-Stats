@@ -19,7 +19,9 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest moved to Ubuntu 26 (Oct 2026) and Playwright 1.59
+    # "install --with-deps" fails there. Revisit after upgrading Playwright.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
 
     steps:
